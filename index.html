@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#inicio" data-go="inicio" aria-label="HeavyRent, ir al inicio"><span class="brand-mark">H<span>R</span></span><span>HEAVY<span class="brand-highlight">RENT</span><small>MAQUINARIA PESADA</small></span></a>
@@ -21,23 +22,32 @@
     <button type="button" class="header-cta" data-go="catalogo">Cotizar arriendo <span aria-hidden="true">↗</span></button>
   </div>
 </header>
-<div class="demo-ribbon"><div class="container"><strong>Prototipo v1.2 beta</strong></div></div>
-<main>
+<div class="demo-ribbon"><div class="container"><strong>Prototipo v1.4.1 beta</strong>
+    <div class="access-tools" role="group" aria-label="Herramientas de accesibilidad">
+      <span class="access-label">Accesibilidad</span>
+      <button id="contrast-toggle" type="button" class="access-btn" aria-pressed="false">Alto contraste</button>
+      <button id="text-decrease" type="button" class="access-btn access-size" aria-label="Reducir tamaño del texto">A−</button>
+      <output id="text-size-label" class="access-size-label" aria-live="polite">100%</output>
+      <button id="text-increase" type="button" class="access-btn access-size" aria-label="Aumentar tamaño del texto">A+</button>
+      <button id="access-reset" type="button" class="access-btn access-reset">Restablecer</button>
+    </div>
+  </div></div>
+<main id="main-content" tabindex="-1">
   <section class="view" id="view-inicio" aria-labelledby="hero-title">
     <div class="hero"><div class="hero-shade"><div class="container hero-content">
       <p class="eyebrow">ARRIENDO Y CONTROL DE FLOTA</p>
-      <h1 id="hero-title">Maquinaria de gran escala.<br/><em>Gestión sin complicaciones.</em></h1>
-      <p class="hero-desc">Un solo lugar para consultar equipos, registrar solicitudes de arriendo y administrar el inventario de maquinaria pesada.</p>
+      <h1 id="hero-title">Construcción y agricultura.<br/><em>Maquinaria sin complicaciones.</em></h1>
+      <p class="hero-desc">Excavadoras, tractores y cosechadoras en un solo lugar. Cotiza equipos, solicita reservas y controla el inventario.</p>
       <div class="hero-actions"><button type="button" class="btn btn-primary" data-go="catalogo">Explorar maquinaria <span aria-hidden="true">→</span></button><button type="button" class="btn btn-outline-light" data-go="administracion">Ver gestión de inventario</button></div>
       <p class="hero-note">HeavyRent · Gestión de maquinaria pesada</p>
     </div></div></div>
-    <div class="container stats-grid"><div><strong>06</strong><span>Equipos iniciales</span></div><div><strong>03</strong><span>Pasos para cotizar</span></div><div><strong>GUI</strong><span>Formularios validados</span></div><div><strong>CLP</strong><span>Tarifas diarias</span></div></div>
+    <div class="container stats-grid"><div><strong>12</strong><span>Equipos iniciales</span></div><div><strong>03</strong><span>Pasos para cotizar</span></div><div><strong>GUI</strong><span>Formularios validados</span></div><div><strong>CLP</strong><span>Tarifas diarias</span></div></div>
     <div class="container intro-grid"><div><p class="section-kicker">GESTIÓN DE ARRIENDOS</p><h2>Solicitudes claras, información controlada.</h2><p>HeavyRent incorpora validación de datos, selección de fechas y comprobantes para facilitar el registro de solicitudes.</p><button type="button" class="text-button" data-go="catalogo">Ver equipos disponibles <span aria-hidden="true">→</span></button></div><div class="features-grid"><article><b>01</b><h3>Solicitud de arriendo</h3><p>Completa tus datos y las fechas de arriendo en un mismo lugar.</p></article><article><b>02</b><h3>Navegación sencilla</h3><p>Calendarios, filtros y mensajes claros durante cada paso.</p></article><article><b>03</b><h3>Cotización inmediata</h3><p>Calcula el valor estimado y recibe un folio de solicitud.</p></article><article><b>04</b><h3>Control de inventario</h3><p>Registro de equipos con códigos únicos y estados de disponibilidad.</p></article></div></div>
   </section>
 
   <section class="view hidden" id="view-catalogo" aria-labelledby="catalog-title">
-    <div class="page-top container"><div><p class="section-kicker">CATÁLOGO DE EQUIPOS</p><h1 id="catalog-title">Maquinaria para cada proyecto.</h1><p>Elige un equipo y consulta su disponibilidad para las fechas solicitadas. Una cotización pendiente no reserva maquinaria.</p></div><span class="page-count" id="catalog-count">6 equipos</span></div>
-    <div class="container filter-bar"><label class="filter-item"><span>Buscar equipo</span><input id="catalog-search" type="search" placeholder="Tipo, marca o modelo" autocomplete="off" /></label><label class="filter-item"><span>Categoría</span><select id="catalog-type"><option value="">Todas las categorías</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select></label><label class="filter-item"><span>Estado</span><select id="catalog-status"><option value="">Todos</option><option value="disponible">Disponibles hoy</option><option value="ocupado">Ocupados hoy</option><option value="mantenimiento">En mantenimiento</option></select></label></div>
+    <div class="page-top container"><div><p class="section-kicker">CATÁLOGO DE EQUIPOS</p><h1 id="catalog-title">Maquinaria para construcción y campo.</h1><p>Elige un equipo y consulta su disponibilidad para las fechas solicitadas. Una cotización pendiente no reserva maquinaria.</p></div><span class="page-count" id="catalog-count" role="status" aria-live="polite">12 equipos</span></div>
+    <div class="container filter-bar"><label class="filter-item"><span>Buscar equipo</span><input id="catalog-search" type="search" placeholder="Tipo, marca o modelo" autocomplete="off" /></label><label class="filter-item"><span>Sector</span><select id="catalog-sector"><option value="">Todos los sectores</option><option value="Construcción">Construcción</option><option value="Agricultura">Agricultura</option></select></label><label class="filter-item"><span>Categoría</span><select id="catalog-type"><option value="">Todas las categorías</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option><option>Tractor agrícola</option><option>Cosechadora</option></select></label><label class="filter-item"><span>Estado</span><select id="catalog-status"><option value="">Todos</option><option value="disponible">Disponibles hoy</option><option value="ocupado">Ocupados hoy</option><option value="mantenimiento">En mantenimiento</option></select></label><button type="button" class="clear-filters" id="clear-catalog-filters">Limpiar filtros</button></div>
     <div class="container cart-banner hidden" id="cart-banner" aria-live="polite"><div><strong id="cart-count">0 equipos en el carrito</strong><span>Las fechas de arriendo se seleccionan en el siguiente paso.</span></div><button type="button" class="btn btn-primary" id="cart-checkout">Continuar solicitud →</button></div>
     <div class="container catalog-grid" id="catalog-grid" aria-live="polite"></div>
   </section>
@@ -60,22 +70,22 @@
         </div>
         <p class="field-help">Para empresas, el RUT corresponde a la empresa y el nombre identifica a la persona de contacto.</p>
         <hr class="soft-rule" />
-        <div class="form-section-heading"><span class="step-number">02</span><div><h2>Período y ubicación</h2><p>Las fechas se validan y se usan para calcular el total.</p></div></div>
+        <div class="form-section-heading"><span class="step-number">02</span><div><h2>Período y ubicación</h2><p>Elige una fecha de inicio común; cada equipo tiene su propia cantidad de días y fecha de devolución.</p></div></div>
         <div class="form-grid">
           <div class="field"><label for="rental-start">Inicio del arriendo *</label><input id="rental-start" type="date" required /><small class="error" id="error-start"></small></div>
-          <div class="field"><label for="rental-end">Devolución estimada *</label><input id="rental-end" type="date" required /><small class="error" id="error-end"></small></div>
+          <div class="field"><label for="rental-end">Última devolución (automática)</label><input id="rental-end" type="date" readonly aria-describedby="rental-end-hint" /><small id="rental-end-hint" class="muted">Se calcula según los días elegidos para cada equipo.</small><small class="error" id="error-end"></small></div>
           <div id="availability-feedback" class="field wide availability-feedback" role="status" aria-live="polite"></div>
           <div class="field wide"><label for="rental-location">Ubicación de la obra *</label><input id="rental-location" type="text" maxlength="120" placeholder="Ej.: San Vicente de Tagua Tagua, Región de O'Higgins" required /><small class="error" id="error-location"></small></div>
           <div class="field wide"><label for="rental-notes">Observaciones (opcional)</label><textarea id="rental-notes" rows="3" maxlength="300" placeholder="Condiciones de acceso, horario de entrega u otras indicaciones"></textarea><small class="muted">Máximo 300 caracteres.</small></div>
         </div>
         <hr class="soft-rule" />
         <div class="form-section-heading"><span class="step-number">03</span><div><h2>Confirmación de la solicitud</h2><p>Revisa el detalle antes de enviar.</p></div></div>
-        <label class="check-row"><input id="accept-terms" type="checkbox" /><span>Acepto que los datos de esta solicitud se almacenen en este navegador. *</span></label><small class="error" id="error-terms"></small>
+        <p class="form-footnote terms-step-hint">Antes de registrar la solicitud, podrás revisar las condiciones de uso y aceptar expresamente sus términos.</p>
         <div id="form-summary-error" class="form-summary-error hidden" role="alert"></div>
-        <button type="submit" class="btn btn-primary submit-btn">Registrar solicitud <span aria-hidden="true">→</span></button>
+        <button type="submit" class="btn btn-primary submit-btn">Revisar condiciones y continuar <span aria-hidden="true">→</span></button>
         <p class="form-footnote">La solicitud queda pendiente de confirmación administrativa. La facturación se realiza mediante un sistema externo.</p>
       </form>
-      <aside class="panel summary-panel"><p class="section-kicker">RESUMEN DE ARRIENDO</p><div id="selected-equipment" class="selected-equipment"></div><div class="summary-lines"><div><span>Tarifa por día</span><strong id="summary-rate">—</strong></div><div><span>Días de arriendo</span><strong id="summary-days">—</strong></div><div class="total-line"><span>Total estimado</span><strong id="summary-total">—</strong></div></div><p class="summary-note">Total estimado, sujeto a confirmación de Administración. Facturación y emisión de documentos tributarios en un sistema externo.</p></aside>
+      <aside class="panel summary-panel"><p class="section-kicker">RESUMEN DE ARRIENDO</p><p class="per-equipment-help">Selecciona los días <strong>por separado</strong> para cada maquinaria (1 a 30). Cada equipo tendrá su propia devolución y subtotal.</p><div id="selected-equipment" class="selected-equipment"></div><small class="error duration-error" id="error-duration" role="alert"></small><div class="summary-lines"><div><span>Tarifas diarias combinadas</span><strong id="summary-rate">—</strong></div><div><span>Duración</span><strong id="summary-days">Por equipo</strong></div><div class="total-line"><span>Total estimado</span><strong id="summary-total">—</strong></div></div><p class="summary-note">Total estimado, sujeto a confirmación de Administración. Facturación y emisión de documentos tributarios en un sistema externo.</p></aside>
     </div>
   </section>
 
@@ -90,12 +100,12 @@
 
   <section class="view hidden" id="view-administracion" aria-labelledby="admin-title">
     <div class="page-top container"><div><p class="section-kicker">PANEL ADMINISTRATIVO</p><h1 id="admin-title">Gestión del inventario.</h1><p>Control de maquinaria, búsqueda avanzada, reservas confirmadas y estado de ocupación según fechas.</p></div></div>
-    <div class="container admin-notice"><strong>Prototipo v1.2 beta — Registro</strong></div>
+    <div class="container admin-notice"><strong>Prototipo v1.4.1 beta — Registro</strong></div>
     <div class="container admin-layout">
       <form id="inventory-form" class="panel form-panel" novalidate><div class="form-section-heading"><span class="step-number">+</span><div><h2>Registrar maquinaria</h2><p>Nuevo equipo en el inventario de HeavyRent.</p></div></div>
         <div class="form-grid">
           <div class="field"><label for="machine-code">Código interno *</label><input id="machine-code" maxlength="12" placeholder="HR-007" required/><small class="error" id="error-code"></small></div>
-          <div class="field"><label for="machine-type">Tipo de equipo *</label><select id="machine-type"><option value="">Seleccionar tipo</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select><small class="error" id="error-type"></small></div>
+          <div class="field"><label for="machine-type">Tipo de equipo *</label><select id="machine-type"><option value="">Seleccionar tipo</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option><option>Tractor agrícola</option><option>Cosechadora</option></select><small class="error" id="error-type"></small></div>
           <div class="field"><label for="machine-brand">Marca *</label><input id="machine-brand" maxlength="45" placeholder="Ej.: Komatsu" required/><small class="error" id="error-brand"></small></div>
           <div class="field"><label for="machine-model">Modelo *</label><input id="machine-model" maxlength="45" placeholder="Ej.: PC210" required/><small class="error" id="error-model"></small></div>
           <div class="field"><label for="machine-year">Año *</label><input id="machine-year" type="number" min="1990" max="2030" placeholder="2023" required/><small class="error" id="error-year"></small></div>
@@ -105,20 +115,39 @@
         <p class="field-help">El estado «Ocupado» se calcula automáticamente cuando una reserva confirmada está vigente; no se asigna manualmente.</p>
         <button type="submit" class="btn btn-primary submit-btn">Guardar maquinaria <span aria-hidden="true">→</span></button>
       </form>
-      <div class="panel admin-data-panel"><div class="admin-panel-head"><h2>Inventario registrado</h2><small id="admin-count">0 equipos</small></div>
+      <div class="panel admin-data-panel"><div class="admin-panel-head"><h2>Inventario registrado</h2><small id="admin-count" role="status" aria-live="polite">0 equipos</small></div>
         <div class="admin-filters" aria-label="Buscar y filtrar maquinaria">
           <label class="filter-item admin-search"><span>Buscar maquinaria</span><input id="admin-search" type="search" placeholder="Código, tipo, marca o modelo" autocomplete="off" /></label>
-          <label class="filter-item"><span>Tipo</span><select id="admin-type"><option value="">Todos los tipos</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option></select></label>
+          <label class="filter-item"><span>Sector</span><select id="admin-sector"><option value="">Todos los sectores</option><option value="Construcción">Construcción</option><option value="Agricultura">Agricultura</option></select></label><label class="filter-item"><span>Tipo</span><select id="admin-type"><option value="">Todos los tipos</option><option>Retroexcavadora</option><option>Excavadora</option><option>Cargador frontal</option><option>Bulldozer</option><option>Rodillo compactador</option><option>Motoniveladora</option><option>Tractor agrícola</option><option>Cosechadora</option></select></label>
           <label class="filter-item"><span>Marca</span><select id="admin-brand"><option value="">Todas las marcas</option></select></label>
           <label class="filter-item"><span>Estado hoy</span><select id="admin-status"><option value="">Todos los estados</option><option value="disponible">Disponible</option><option value="ocupado">Ocupado</option><option value="mantenimiento">Mantención</option></select></label>
+          <button type="button" class="clear-filters" id="clear-admin-filters">Limpiar filtros</button>
         </div>
         <p class="admin-help">«Ocupado» aparece automáticamente cuando existe una reserva confirmada vigente. Usa la lupa para consultar fechas y datos de la solicitud.</p>
         <div class="table-scroll"><table><thead><tr><th>Código</th><th>Equipo</th><th>Tarifa/día</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="inventory-table"></tbody></table></div><hr class="soft-rule"/><h2>Solicitudes recibidas</h2><div id="admin-orders" class="admin-orders"></div></div>
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">HEAVY<span>RENT</span><small>MAQUINARIA PESADA</small></div><p>Cotizaciones, reservas y control de inventario de maquinaria pesada en un solo lugar.</p><div><strong>Cobertura</strong><span>Región de O'Higgins, Chile</span></div></div><div class="container footer-bottom"><span>© 2026 HeavyRent · Gestión de arriendos</span><span>Cotizaciones · Reservas · Inventario</span></div></footer>
-<dialog id="machine-detail-modal" class="machine-dialog" aria-labelledby="machine-detail-title">
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">HEAVY<span>RENT</span><small>MAQUINARIA PESADA</small></div><p>Cotizaciones, reservas y control de maquinaria de construcción y agrícola en un solo lugar.</p><div><strong>Cobertura</strong><span>Región de O'Higgins, Chile</span></div></div><div class="container footer-bottom"><span>© 2026 HeavyRent · Gestión de arriendos</span><span>Cotizaciones · Reservas · Inventario</span></div></footer>
+<dialog id="rental-terms-dialog" class="machine-dialog rental-terms-dialog" aria-modal="true" aria-labelledby="rental-terms-title" aria-describedby="rental-terms-subtitle">
+  <div class="dialog-head"><div><p class="section-kicker">PASO FINAL · COTIZACIÓN</p><h2 id="rental-terms-title">Condiciones de arriendo</h2></div><button id="modal-close-terms" type="button" class="dialog-close" aria-label="Cerrar condiciones">×</button></div>
+  <div class="terms-content">
+    <p id="rental-terms-subtitle">Revisa las condiciones asociadas al uso de maquinaria antes de enviar tu solicitud de reserva.</p>
+    <div class="terms-summary" id="terms-summary" aria-live="polite"></div>
+    <ol class="terms-list">
+      <li><strong>Uso responsable.</strong> El equipo debe ser operado por personal capacitado y conforme a las instrucciones de seguridad; no se permite cederlo a terceros sin autorización.</li>
+      <li><strong>Daños imputables.</strong> Los daños derivados de negligencia, mal uso, sobrecarga u operación no autorizada podrán ser de cargo del arrendatario, previa evaluación y respaldo de los daños. Se excluyen el desgaste normal y los desperfectos preexistentes documentados.</li>
+      <li><strong>Revisión de entrega y devolución.</strong> Se registrará el estado del equipo al entregarlo y al recibirlo, junto con las observaciones que correspondan.</li>
+      <li><strong>Incidentes.</strong> Cualquier falla, accidente o daño debe informarse cuanto antes a la administración; el equipo no debe continuar utilizándose cuando exista un riesgo de seguridad.</li>
+      <li><strong>Plazos y disponibilidad.</strong> Las fechas y tarifas indicadas son estimadas. El envío de esta solicitud no confirma por sí solo la reserva: Administración deberá aprobarla y coordinar entrega, traslado y devolución.</li>
+    </ol>
+    <p class="terms-explanation">Estas condiciones son una propuesta inicial para la cotización; los términos contractuales definitivos se revisan durante la confirmación administrativa. No se realiza ningún cobro automático.</p>
+    <label class="terms-acceptance" for="modal-accept-terms"><input id="modal-accept-terms" type="checkbox"/><span>He leído y acepto las condiciones de uso y la responsabilidad por daños imputables descritas arriba. <strong>*</strong></span></label>
+    <p class="error" id="modal-error-terms"></p>
+  </div>
+  <div class="dialog-footer terms-actions"><button type="button" id="modal-cancel-request" class="btn btn-outline-dark">Volver y revisar</button><button type="button" id="modal-confirm-request" class="btn btn-primary" disabled>Aceptar y enviar solicitud →</button></div>
+</dialog>
+<dialog id="machine-detail-modal" class="machine-dialog" aria-modal="true" aria-labelledby="machine-detail-title">
   <div class="dialog-head"><div><p class="section-kicker">FICHA DE MAQUINARIA</p><h2 id="machine-detail-title">Detalle de equipo</h2></div><button id="close-machine-detail" type="button" class="dialog-close" aria-label="Cerrar detalle">×</button></div>
   <div id="machine-detail-content"></div>
   <div class="dialog-footer"><button type="button" class="btn btn-outline-dark" id="close-machine-detail-bottom">Cerrar</button></div>

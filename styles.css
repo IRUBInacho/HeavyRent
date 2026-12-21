@@ -61,3 +61,99 @@
 .dialog-footer{padding:14px 23px;border-top:1px solid #e5e8e8;text-align:right;position:sticky;bottom:0;background:white}
 @media(max-width:1220px){.admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-filters .admin-search{grid-column:1/-1}}
 @media(max-width:650px){.admin-filters{grid-template-columns:1fr}.admin-filters .admin-search{grid-column:auto}.detail-grid{grid-template-columns:1fr}.admin-request{align-items:stretch;flex-direction:column}.admin-request-actions{align-items:flex-start}}
+
+
+/* HeavyRent v1.3 — accesibilidad, inclusión y usabilidad (Unidad 3) */
+.skip-link{position:fixed;top:-100px;left:16px;z-index:1000;background:#ffe173;color:#11202d;border:3px solid #102432;border-radius:8px;padding:10px 16px;font-weight:800;text-decoration:none}
+.skip-link:focus{top:10px}
+.demo-ribbon .container{align-items:center;flex-wrap:wrap;gap:12px}
+.access-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.access-label{font-size:12px;font-weight:700;color:#e6ebf0;margin-right:5px}
+.access-btn{background:#1c2a36;color:#f6f8f9;border:1px solid #94a6b4;border-radius:7px;padding:6px 10px;min-height:36px;font-size:12px;font-weight:800;line-height:1.15}
+.access-btn:hover{background:#33495c}
+.access-btn[aria-pressed="true"]{background:#ffd15b;color:#14202e;border-color:#fff0a4}
+.access-size{min-width:38px;font-size:16px}
+.access-size-label{min-width:45px;text-align:center;color:#fff;font-weight:800;font-size:12px}
+.access-btn:disabled{opacity:.55}
+.clear-filters{background:#f7f8f6;color:#25455d;border:1px solid #9daeb9;border-radius:8px;padding:8px 13px;font-size:12px;font-weight:800;min-height:44px;align-self:end;white-space:nowrap}
+.clear-filters:hover{background:#e7f0f3}
+.filter-bar:has(.clear-filters){grid-template-columns:2fr 1fr 1fr auto}
+.admin-filters:has(.clear-filters){grid-template-columns:minmax(155px,1.5fr) repeat(3,minmax(95px,1fr)) auto}
+body{zoom:var(--hr-ui-scale,1)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #f0b220!important;outline-offset:3px!important;box-shadow:0 0 0 2px #0d1f32!important}
+#main-content:focus,.view h1[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
+.error{font-size:12px;color:#922a20}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border:2px solid #a4322c;background:#fff7f4}
+.field .error:not(:empty){display:block;padding:2px 1px}
+.admin-help,.field-help,.card-footer{line-height:1.55}
+@media (max-width:1220px){.filter-bar:has(.clear-filters){grid-template-columns:2fr 1fr 1fr}.clear-filters{grid-column:1/-1;justify-self:start}.admin-filters:has(.clear-filters){grid-template-columns:repeat(2,minmax(0,1fr))}.admin-filters .clear-filters{grid-column:auto}}
+@media (max-width:760px){.demo-ribbon .container{display:flex;justify-content:center}.access-tools{justify-content:center}.access-label{width:100%;text-align:center}.filter-bar:has(.clear-filters),.admin-filters:has(.clear-filters){grid-template-columns:1fr 1fr}.filter-bar .filter-item:first-child,.admin-filters .admin-search{grid-column:1/-1}}
+@media (max-width:510px){.filter-bar:has(.clear-filters),.admin-filters:has(.clear-filters){grid-template-columns:1fr}.clear-filters{grid-column:auto}.access-reset{padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Contraste alternativo sin modificar los datos ni las reservas. */
+body.high-contrast{--ink:#f7faff;--deep:#070d15;--paper:#09121e;--white:#132238;--border:#a5c3e0;--muted:#e6edf6;--orange:#ffda63;--orange-dark:#ffe38a;background:var(--paper);color:#fff}
+body.high-contrast .site-header,body.high-contrast .site-footer,body.high-contrast .demo-ribbon{background:#03070c;color:white}
+body.high-contrast .panel,body.high-contrast .equipment-card,body.high-contrast .filter-bar,body.high-contrast .features-grid article,body.high-contrast .stats-grid,body.high-contrast .cart-banner,body.high-contrast .page-count,body.high-contrast .applicant-type,body.high-contrast .empty-state,body.high-contrast .order-card,body.high-contrast .machine-dialog,body.high-contrast .dialog-head,body.high-contrast .dialog-footer,body.high-contrast .reservation-record,body.high-contrast .detail-overview,body.high-contrast .detail-callout,body.high-contrast .availability-feedback,body.high-contrast .admin-notice{background:#15263a;color:#f8fbff;border-color:#a5bfda}
+body.high-contrast :is(.equipment-content p,.equipment-content .card-footer,.price-block,.page-top p:not(.section-kicker),.intro-grid>div:first-child p:not(.section-kicker),.features-grid p,.field-help,.form-section-heading p,.summary-note,.form-footnote,.admin-help,.detail-note,.detail-grid dt,.next-booking,.muted,.filter-item span,.field label,.receipt-card>p:not(.section-kicker),.stats-grid span,.equipment-overline,.detail-overview>span:last-child,.brand small,.page-count,.mini-machine p,.footer-bottom,.receipt-row span,.availability-feedback,.admin-request small,.detail-callout strong){color:#e4effa!important}
+body.high-contrast :is(.form-panel input,.form-panel select,.form-panel textarea,.filter-item input,.filter-item select,.admin-filters input,.admin-filters select,.requests-panel input){background:#070f1b!important;color:#fff!important;border:1px solid #c3d6e9!important}
+body.high-contrast input::placeholder,body.high-contrast textarea::placeholder{color:#d8e4f0!important;opacity:1}
+body.high-contrast :is(.form-panel h2,.panel h2,.panel h3,.equipment-content h3,.receipt-card h1,.page-top h1,.features-grid h3,.detail-grid dd,.detail-overview strong,.mini-machine h3,td,th,.admin-data-panel small,.receipt-row strong,.order-card strong,.order-card p,.equipment-content p strong){color:#fff!important}
+body.high-contrast :is(.table-scroll th,.table-scroll td,.receipt-row,.soft-rule){background-color:#15263a;color:#fff;border-color:#9ebdd7}
+body.high-contrast :is(.btn-ghost,.btn-outline-dark,.btn-detail,.clear-filters,.access-btn){background:#213650;color:#fff;border-color:#b6d3e8}
+body.high-contrast :is(.btn-primary,.header-cta){background:#ffe073;color:#08121c;border-color:#ffe073}
+body.high-contrast .text-button{color:#ffe073}
+body.high-contrast .status-pill.available{background:#b0f3d5;color:#062f21}
+body.high-contrast .status-pill.occupied{background:#ffe08e;color:#422700}
+body.high-contrast .status-pill.maintenance{background:#ffd1cb;color:#65140a}
+body.high-contrast .error{color:#ffccc5!important}
+body.high-contrast .field input[aria-invalid="true"]{border:2px solid #ff8984!important}
+body.high-contrast .nav-link{color:#fff}
+body.high-contrast .nav-link.active{color:#ffe073}
+body.high-contrast .receipt-icon{background:#ddfff0;color:#073f28}
+body.high-contrast .hero-shade{background:linear-gradient(90deg,#040a11f5 4%,#040a11d9 48%,#040a114d 92%)}
+body.high-contrast .hero h1,body.high-contrast .hero-desc{color:#fff}
+body.high-contrast .access-size-label,body.high-contrast .access-label{color:#fff}
+body.high-contrast .access-btn[aria-pressed="true"]{background:#ffe073;color:#08121c}
+body.high-contrast .form-summary-error,body.high-contrast .availability-feedback.conflict{background:#4a1514;color:#fff;border:1px solid #ff918b}
+
+/* HeavyRent v1.4 — catálogo por sector y aceptación de condiciones */
+.filter-bar:has(#catalog-sector){grid-template-columns:1.8fr 1fr 1fr 1fr auto}
+.admin-filters:has(#admin-sector){grid-template-columns:minmax(160px,1.5fr) repeat(4,minmax(90px,1fr)) auto}
+.terms-step-hint{background:#fff8e8;color:#55452b;padding:12px 14px;border-left:3px solid #e4a42c;border-radius:5px}
+.rental-terms-dialog{width:min(760px,calc(100vw - 24px));max-height:min(88vh,900px)}
+.terms-content{padding:17px 25px 12px;font-size:13px;color:#293b46}
+.terms-content>p:first-child{margin:0 0 13px}
+.terms-summary{padding:12px 14px;border:1px solid #d8e7e4;background:#edf6f3;border-radius:9px;font-weight:800;color:#244d43;margin-bottom:12px;line-height:1.55}
+.terms-list{padding-left:22px;margin:12px 0 14px;display:grid;gap:10px;line-height:1.6}
+.terms-list li::marker{color:#b47c14;font-weight:800}
+.terms-list strong{color:#172735}
+.terms-explanation{font-size:12px;background:#f7f7f4;color:#58616b;border-radius:8px;padding:12px 14px}
+.terms-acceptance{display:flex;gap:12px;align-items:flex-start;padding:15px;border:2px solid #d7b169;background:#fff8e9;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.terms-acceptance input{width:19px;height:19px;accent-color:#17734f;flex:0 0 19px;margin-top:2px}
+.terms-acceptance strong{color:#a43327}
+.terms-actions{display:flex;justify-content:flex-end;gap:11px;align-items:center}
+.terms-actions button{min-height:44px}
+body.high-contrast .rental-terms-dialog .terms-content,body.high-contrast .terms-list strong{background:#15263a;color:#fff}
+body.high-contrast .terms-summary,body.high-contrast .terms-explanation,body.high-contrast .terms-acceptance,body.high-contrast .terms-step-hint{background:#213650;color:#fff;border-color:#b6d3e8}
+@media(max-width:1230px){.filter-bar:has(#catalog-sector),.admin-filters:has(#admin-sector){grid-template-columns:repeat(3,minmax(0,1fr))}.filter-bar:has(#catalog-sector) .filter-item:first-child,.admin-filters:has(#admin-sector) .admin-search{grid-column:1/-1}}
+@media(max-width:740px){.filter-bar:has(#catalog-sector),.admin-filters:has(#admin-sector){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.filter-bar:has(#catalog-sector),.admin-filters:has(#admin-sector){grid-template-columns:1fr}.rental-terms-dialog{width:calc(100vw - 14px);max-height:94vh}.terms-content{padding:15px}.terms-actions{flex-direction:column-reverse;align-items:stretch}.terms-actions button{width:100%}}
+
+/* v1.4.1 — días independientes por maquinaria y subtotales */
+.per-equipment-help{font-size:12px;line-height:1.55;color:#53616b;margin:10px 0 19px}
+.selected-equipment .rental-item{align-items:flex-start;padding:13px 0 19px;margin-bottom:7px}
+.selected-equipment .rental-item img{width:96px;height:80px;flex-shrink:0}
+.rental-item-detail{flex:1;min-width:0}
+.rental-days-label{display:block;font-size:12px;font-weight:800;color:#263746;margin-top:13px;margin-bottom:6px}
+.rental-days-input{width:100%;max-width:135px;min-height:42px;padding:9px 11px;border:1px solid #b7c5c9;border-radius:7px;background:#fff;color:#1d2a35;font-size:16px;font-weight:800}
+.rental-days-input:focus-visible{outline:3px solid #e2a631;outline-offset:2px}
+.rental-days-input:invalid{border-color:#a33527}
+.rental-item-return{display:block;margin-top:7px;font-size:11px;color:#51636c}
+.rental-item-subtotal{margin-top:8px;font-size:12px;font-weight:700;color:#273745}
+.rental-item-subtotal strong{color:#9d6914}
+.duration-error{display:block;margin-top:4px}
+#summary-days{text-align:right;font-size:12px;line-height:1.45}
+body.high-contrast :is(.rental-days-label,.rental-item-return,.rental-item-subtotal,.per-equipment-help,.rental-item-subtotal strong){color:#f7fbff!important}
+body.high-contrast .rental-days-input{background:#061a31;color:#fff;border-color:#a5bfda}
+@media(max-width:440px){.selected-equipment .rental-item img{width:80px;height:68px}}

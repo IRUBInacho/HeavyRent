@@ -11,7 +11,7 @@
   'use strict';
 
   const DAY_MS = 24 * 60 * 60 * 1000;
-  const TYPES = ['Retroexcavadora','Excavadora','Cargador frontal','Bulldozer','Rodillo compactador','Motoniveladora'];
+  const TYPES = ['Retroexcavadora','Excavadora','Cargador frontal','Bulldozer','Rodillo compactador','Motoniveladora','Tractor agrícola','Cosechadora'];
   const clean = (s) => String(s ?? '').trim();
   const normalizeRut = (s) => clean(s).replace(/\./g,'').replace(/-/g,'').toUpperCase();
 
@@ -48,6 +48,23 @@
   function overlaps(start,end,otherStart,otherEnd) {
     return start <= otherEnd && end >= otherStart;
   }
+  // Los días se cuentan incluyendo la fecha inicial: 2 días desde el 19 terminan el 20.
+  function addRentalDays(start,days) {
+    const count=Number(days);
+    if(!validDate(start)||!Number.isInteger(count)||count<1||count>30)return '';
+    const d=new Date(Date.parse(start+'T00:00:00Z')+(count-1)*DAY_MS);
+    return d.toISOString().slice(0,10);
+  }
+  // Compatible con solicitudes anteriores: sus equipos compartían el mismo rango.
+  function orderItemRange(order, code) {
+    const item=Array.isArray(order.items)?order.items.find(i=>i.code===code):null;
+    return {
+      start:item&&validDate(item.start)?item.start:order.start,
+      end:item&&validDate(item.end)?item.end:order.end,
+      days:item&&Number.isInteger(item.days)?item.days:order.days,
+      subtotal:item&&Number.isFinite(item.subtotal)?item.subtotal:null
+    };
+  }
 
   // Una cotización pendiente no bloquea las fechas. Solo lo hace una reserva confirmada.
   const isConfirmedReservation = (status) => status === 'confirmada';
@@ -55,13 +72,13 @@
     if (!validDate(start) || !validDate(end)) return [];
     const selectedCodes = Array.isArray(codes) ? codes : [codes];
     return (orders || []).filter(o => o.id !== excludeId && isConfirmedReservation(o.status)
-      && overlaps(start, end, o.start, o.end)
-      && selectedCodes.some(code => (o.machineCodes || (o.machineCode ? [o.machineCode] : [])).includes(code)));
+      && selectedCodes.some(code => (o.machineCodes || (o.machineCode ? [o.machineCode] : [])).includes(code)
+        && overlaps(start, end, orderItemRange(o,code).start, orderItemRange(o,code).end)));
   }
   function currentReservation(code, orders, today=localToday()) {
     return (orders || []).find(o=>isConfirmedReservation(o.status)
        && (o.machineCodes || (o.machineCode ? [o.machineCode] : [])).includes(code)
-       && o.start <= today && today <= o.end) || null;
+       && orderItemRange(o,code).start <= today && today <= orderItemRange(o,code).end) || null;
   }
   function equipmentStatus(machine, orders, today=localToday()) {
     if (machine.status === 'mantenimiento') return 'mantenimiento';
@@ -85,15 +102,29 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100) errors.email = 'Escribe un correo electrónico válido.';
     if (!/^9\d{8}$/.test(phone)) errors.phone = 'Ingresa un teléfono móvil chileno de 9 dígitos (9XXXXXXXX).';
     if (!validDate(form.start) || form.start < today) errors.start = 'Selecciona una fecha de inicio válida, desde hoy.';
-    const days = rentalDays(form.start,form.end);
-    if (!days || days < 1 || days > 30) errors.end = 'La fecha final debe ser igual o posterior al inicio (máximo 30 días).';
-    if (location.length < 8 || location.length > 120) errors.location = 'Indica una ubicación de obra de 8 a 120 caracteres.';
-    if (form.terms !== true) errors.terms = 'Debes aceptar el almacenamiento de la solicitud en este navegador.';
-    if (!selected.length || selected.some(m => m.status === 'mantenimiento')) errors.machine = 'Selecciona maquinaria que no esté en mantenimiento.';
-    if (selected.length && !errors.start && !errors.end && bookingConflicts(form.start,form.end,selected.map(m=>m.code),orders).length) {
-      errors.end = 'Existe una reserva confirmada para alguno de estos equipos en esas fechas. Elige otro período.';
+    const independent = form.itemDays !== undefined;
+    const itemDays = independent ? form.itemDays : null;
+    const lines = selected.map(m=>{
+      const count=independent ? Number(itemDays && itemDays[m.code]) : rentalDays(form.start,form.end);
+      const valid=Number.isInteger(count)&&count>=1&&count<=30;
+      return {code:m.code, start:form.start, end:valid?addRentalDays(form.start,count):'', days:count,
+        rate:m.rate, subtotal:valid?m.rate*count:0, valid};
+    });
+    if(independent) {
+      if(lines.some(l=>!l.valid))errors.duration='Indica entre 1 y 30 días para cada maquinaria.';
+    } else {
+      const days=rentalDays(form.start,form.end);
+      if (!days || days < 1 || days > 30) errors.end = 'La fecha final debe ser igual o posterior al inicio (máximo 30 días).';
     }
-    return {ok:Object.keys(errors).length===0,errors,days,total:selected.reduce((sum,m)=>sum+m.rate,0)*days};
+    if (location.length < 8 || location.length > 120) errors.location = 'Indica una ubicación de obra de 8 a 120 caracteres.';
+    if (form.terms !== true) errors.terms = 'Debes aceptar las condiciones de arriendo para registrar la solicitud.';
+    if (!selected.length || selected.some(m => m.status === 'mantenimiento')) errors.machine = 'Selecciona maquinaria que no esté en mantenimiento.';
+    if (selected.length && !errors.start && !errors.end && !errors.duration) {
+      const conflict=lines.find(l=>bookingConflicts(l.start,l.end,[l.code],orders).length);
+      if(conflict) errors.end = `La maquinaria ${conflict.code} tiene una reserva confirmada que coincide con sus fechas.`;
+    }
+    const days=lines.length?Math.max(...lines.map(l=>l.valid?l.days:0)):0;
+    return {ok:Object.keys(errors).length===0,errors,days,lines,total:lines.reduce((sum,l)=>sum+l.subtotal,0)};
   }
 
   function validateMachine(input, machines, currentYear = new Date().getFullYear()) {
@@ -111,5 +142,5 @@
     if (!['disponible','mantenimiento'].includes(input.status)) errors.status='Estado no permitido.';
     return {ok:Object.keys(errors).length===0,errors,code,year,rate};
   }
-  return {validRut,normalizeRut,validDate,rentalDays,overlaps,validateBooking,validateMachine,localToday,isConfirmedReservation,bookingConflicts,currentReservation,equipmentStatus};
+  return {validRut,normalizeRut,validDate,rentalDays,addRentalDays,orderItemRange,overlaps,validateBooking,validateMachine,localToday,isConfirmedReservation,bookingConflicts,currentReservation,equipmentStatus};
 });
