@@ -78,9 +78,13 @@ function loadStore() {
     const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
     if (data && Array.isArray(data.machines) && Array.isArray(data.orders)) {
       const known=new Set(data.machines.map(m=>m.code));
-      let added=0;
-      INITIAL_MACHINES.forEach(m=>{ if(!known.has(m.code)){data.machines.push({...m});added++} });
-      if(added){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){console.warn('No se pudo guardar el catálogo ampliado.',e)}}
+      let changed=0;
+      INITIAL_MACHINES.forEach(m=>{ if(!known.has(m.code)){data.machines.push({...m});changed++} });
+      data.orders.forEach(o=>{
+        if(o.status==='pago_aprobado'){o.status='pendiente';changed++}
+        else if(o.status==='pago_rechazado'){o.status='cancelada';changed++}
+      });
+      if(changed){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){console.warn('No se pudo guardar el catálogo ampliado.',e)}}
       return data;
     }
   } catch(e) {console.warn('No se pudieron cargar datos locales',e)}
@@ -106,7 +110,7 @@ function associatedOrders(code) {return store.orders.filter(o=>(o.machineCodes||
 function isActiveOrder(o,code) {return V.isConfirmedReservation(o.status) && (code?V.orderItemRange(o,code).end:o.end)>=V.localToday()}
 function customerType(o) {return o.customerType==='empresa' || (!o.customerType && o.company) ? 'empresa':'persona'}
 function customerName(o) {return customerType(o)==='empresa' ? (o.company||'Empresa sin razón social') : (o.name||'Persona sin nombre')}
-function labelOrder(status) {return ({pendiente:'Cotización pendiente',pago_aprobado:'Pago simulado aprobado · pendiente de confirmar',pago_rechazado:'Pago simulado rechazado',confirmada:'Reserva confirmada',cancelada:'Reserva cancelada'})[status]||status}
+function labelOrder(status) {return ({pendiente:'Cotización pendiente de confirmación administrativa',pago_aprobado:'Cotización pendiente de confirmación administrativa',pago_rechazado:'Reserva cancelada',confirmada:'Reserva confirmada',cancelada:'Reserva cancelada'})[status]||status}
 
 function showView(name, recordHistory=true, moveFocus=true) {
   const permitted=['inicio','catalogo','cotizar','comprobante','solicitudes','administracion'];
@@ -293,14 +297,6 @@ function renderReceipt(o) {
     ...((o.items||[]).map(i=>{const r=V.orderItemRange(o,i.code);return [i.type+' · '+i.code,`${r.days||V.rentalDays(r.start,r.end)} día(s) · ${formatDate(r.start)} al ${formatDate(r.end)} · ${money(r.subtotal??i.rate*V.rentalDays(r.start,r.end))}`]})),
     ['Total',money(o.total)],['Estado',labelOrder(o.status)],['Condiciones',o.termsAcceptedAt?'Aceptadas · v'+safe(o.termsVersion||TERMS_VERSION):'Sin registro']];
   $('#receipt-details').innerHTML=rows.map(([k,v])=>`<div class="receipt-row"><span>${safe(k)}</span><strong>${safe(v)}</strong></div>`).join('');
-  $('#payment-result').textContent=o.status==='pendiente'?'':labelOrder(o.status);
-  $('#payment-result').className='payment-result '+(o.status==='pago_aprobado'?'success':o.status==='pago_rechazado'?'fail':'');
-  $('#demo-approve').disabled=o.status!=='pendiente';$('#demo-reject').disabled=o.status!=='pendiente';
-}
-function simulatePayment(status) {
-  const o=store.orders.find(x=>x.id===currentOrderId);if(!o||o.status!=='pendiente')return;
-  o.status=status;if(!saveStore()){o.status='pendiente';return}renderReceipt(o);
-  notify(status==='pago_aprobado'?'Pago simulado aprobado. Administración aún debe confirmar la reserva.':'Pago simulado rechazado. No se efectuó ningún cobro.');
 }
 function lookupRequests() {
   const input=$('#lookup-rut').value;
@@ -446,8 +442,6 @@ function start() {
   $('#inventory-form').addEventListener('submit',submitInventory);
   $('#lookup-btn').addEventListener('click',lookupRequests);
   $('#lookup-rut').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();lookupRequests()}});
-  $('#demo-approve').addEventListener('click',()=>simulatePayment('pago_aprobado'));
-  $('#demo-reject').addEventListener('click',()=>simulatePayment('pago_rechazado'));
   $('#close-machine-detail').addEventListener('click',closeMachineDetail);
   $('#close-machine-detail-bottom').addEventListener('click',closeMachineDetail);
   $('#machine-detail-modal').addEventListener('click',ev=>{if(ev.target.id==='machine-detail-modal')closeMachineDetail()});
